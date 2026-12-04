@@ -77,4 +77,10 @@ echo -e "📅 $(date '+%A, %d %B %Y - %I:%M:%S %p') ⏰";
 echo -e "───────────────────────────────────────────────"
 }
 
+# SSH
+for f in ~/.ssh/*.pub; do
+  eval $(ssh-agent -a $PREFIX/tmp/ssh-agent.sock) > /dev/null
+  ssh-add ${f%.pub} > /dev/null
+done
+
 banner
