@@ -1,86 +1,192 @@
-# Command history tweaks:
-# - Append history instead of overwriting
-#   when shell exits.
-# - When using history substitution, do not
-#   exec command immediately.
-# - Do not save to history commands starting
-#   with space.
-# - Do not save duplicated commands.
-shopt -s histappend
-shopt -s histverify
-export HISTCONTROL=ignoreboth
+### This is a `.properties` [https://en.wikipedia.org/wiki/.properties] file
+### for termux app properties and is loaded with the `java.util.Properties.load()`
+### [https://developer.android.com/reference/java/util/Properties#load(java.io.Reader)]
+### call by the termux app and must be formatted as per its spec.
+### To make changes to a property value, uncomment the property line by removing
+### any hash `#` characters at the start of the line.
+### After making required changes, save the file and run `termux-reload-settings`
+### in the terminal for changes to take effect. Some properties require app
+### process to be restarted to be updated which can be done by force stopping
+### the app from Android app settings.
+### All information here can also be found on the
+### wiki: https://wiki.termux.com/wiki/Terminal_Settings
 
-# Default command line prompt.
-PROMPT_DIRTRIM=2
-# Test if PS1 is set to the upstream default value, and if so overwrite it with our default.
-# This allows users to override $PS1 by passing it to the invocation of bash as an environment variable
-[[ "$PS1" == '\s-\v\$ ' ]] && PS1='\[\e[0;32m\]\w\[\e[0m\] \[\e[0;97m\]\$\[\e[0m\] '
+###############
+# General
+###############
 
-# Handles nonexistent commands.
-# If user has entered command which invokes non-available
-# utility, command-not-found will give a package suggestions.
-if [ -x "/data/data/com.termux/files/usr/libexec/termux/command-not-found" ]; then
-	command_not_found_handle() {
-		"/data/data/com.termux/files/usr"/libexec/termux/command-not-found "$1"
-	}
-fi
+### Allow external applications to execute arbitrary commands within Termux.
+### This potentially could be a security issue, so option is disabled by
+### default. Uncomment to enable.
+allow-external-apps = true
 
-[ -r /data/data/com.termux/files/usr/share/bash-completion/bash_completion ] && . /data/data/com.termux/files/usr/share/bash-completion/bash_completion
-# vim: set noet ft=bash tw=4 sw=4 ff=unix
+### Default working directory that will be used when launching the app.
+# default-working-directory = /data/data/com.termux/files/home
 
-# Directory and function
-ANDROID_STORAGE=$HOME/storage/shared
-AHD ()
-{
-  banner
-  cd $ANDROID_STORAGE
-}
+### Uncomment to disable toasts shown on terminal session change.
+# disable-terminal-session-change-toast = true
 
-KPROJECT_PATH="$ANDROID_STORAGE/~Kassafi"
-KHD ()
-{
-  banner
-  cd $KPROJECT_PATH
-}
+### Uncomment to not show soft keyboard on application start.
+# hide-soft-keyboard-on-startup = true
 
-THD ()
-{
-  banner
-  cd $KPROJECT_PATH/Termux
-}
+### Uncomment to let keyboard toggle button to enable or disable software
+### keyboard instead of showing/hiding it.
+# soft-keyboard-toggle-behaviour = enable/disable
 
-# Banner
-banner () 
-{
-clear
-echo -e "\e[1;34m"
-cat << EOF
-████████╗███████╗██████╗ ███╗   ███╗██╗   ██╗██╗  ██╗
-╚══██╔══╝██╔════╝██╔══██╗████╗ ████║██║   ██║╚██╗██╔╝
-   ██║   █████╗  ██████╔╝██╔████╔██║██║   ██║ ╚███╔╝ 
-   ██║   ██╔══╝  ██╔══██╗██║╚██╔╝██║██║   ██║ ██╔██╗ 
-   ██║   ███████╗██║  ██║██║ ╚═╝ ██║╚██████╔╝██╔╝ ██╗
-   ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═╝
-EOF
-echo -e "\e[1;32m"
-cat << EOF
- █████╗ ███╗   ██╗██████╗ ██████╗  ██████╗ ██╗██████╗ 
-██╔══██╗████╗  ██║██╔══██╗██╔══██╗██╔═══██╗██║██╔══██╗
-███████║██╔██╗ ██║██║  ██║██████╔╝██║   ██║██║██║  ██║
-██╔══██║██║╚██╗██║██║  ██║██╔══██╗██║   ██║██║██║  ██║
-██║  ██║██║ ╚████║██████╔╝██║  ██║╚██████╔╝██║██████╔╝
-╚═╝  ╚═╝╚═╝  ╚═══╝╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚═╝╚═════╝ 
-EOF
-echo -e "\e[0:0m"
-echo -e "───────────────────────────────────────────────"
-echo -e "📅 $(date '+%A, %d %B %Y - %I:%M:%S %p') ⏰";
-echo -e "───────────────────────────────────────────────"
-}
+### Adjust terminal scrollback buffer. Max is 50000. May have negative
+### impact on performance.
+terminal-transcript-rows = 50000
 
-# SSH
-for f in ~/.ssh/*.pub; do
-  eval $(ssh-agent -a $PREFIX/tmp/ssh-agent.sock) > /dev/null
-  ssh-add ${f%.pub} > /dev/null
-done
+### Uncomment to use volume keys for adjusting volume and not for the
+### extra keys functionality.
+volume-keys = volume
 
-banner
+###############
+# Fullscreen mode
+###############
+
+### Uncomment to let Termux start in full screen mode.
+# fullscreen = true
+
+### Uncomment to attempt workaround layout issues when running in
+### full screen mode.
+# use-fullscreen-workaround = true
+
+###############
+# Cursor
+###############
+
+### Cursor blink rate. Values 0, 100 - 2000.
+terminal-cursor-blink-rate = 500
+
+### Cursor style: block, bar, underline.
+terminal-cursor-style = block
+
+###############
+# Extra keys
+###############
+
+### Settings for choosing which set of symbols to use for illustrating keys.
+### Choose between default, arrows-only, arrows-all, all and none
+extra-keys-style = arrow-all
+
+extra-keys = [['DEL', '`', '|', '~', 'HOME', 'END', 'PGUP', 'PGDN'],['TAB', 'ESC', 'CTRL', 'ALT', 'UP', 'DOWN', 'LEFT', 'RIGHT']]
+
+### Force capitalize all text in extra keys row button labels.
+extra-keys-text-all-caps = true
+
+### Default extra-key configuration
+# extra-keys = [[ESC, TAB, CTRL, ALT, {key: '-', popup: '|'}, DOWN, UP]]
+
+### Two rows with more keys
+# extra-keys = [['ESC','/','-','HOME','UP','END','PGUP'], \
+#               ['TAB','CTRL','ALT','LEFT','DOWN','RIGHT','PGDN']]
+
+### Configuration with additional popup keys (swipe up from an extra key)
+# extra-keys = [[ \
+#   {key: ESC, popup: {macro: "CTRL f d", display: "tmux exit"}}, \
+#   {key: CTRL, popup: {macro: "CTRL f BKSP", display: "tmux ←"}}, \
+#   {key: ALT, popup: {macro: "CTRL f TAB", display: "tmux →"}}, \
+#   {key: TAB, popup: {macro: "ALT a", display: A-a}}, \
+#   {key: LEFT, popup: HOME}, \
+#   {key: DOWN, popup: PGDN}, \
+#   {key: UP, popup: PGUP}, \
+#   {key: RIGHT, popup: END}, \
+#   {macro: "ALT j", display: A-j, popup: {macro: "ALT g", display: A-g}}, \
+#   {key: KEYBOARD, popup: {macro: "CTRL d", display: exit}} \
+# ]]
+
+### Another configuration with advanced popup key usage designed for more
+### specific use-cases. In this case, it is designed for working with Vim-like
+### editors for faster navigation
+#extra-keys = [ \
+#  [ \
+#    { key: ESC, popup: { macro: ":q\n", display: "QuickExit" } }, \
+#    { key: '/', popup: '\\\\' }, \
+#    { key: '-', popup: '_' }, \
+#    { key: HOME, popup: { macro: "CTRL HOME", display: "Top" } }, \
+#    { key: UP, popup: { macro: "CTRL UP", display: "UP" } }, \
+#    { key: END, popup: { macro: "CTRL END", display: "End" } }, \
+#    { key: ":", popup: ";" }, \
+#    { key: "(", popup: "{" } \
+#  ], \
+#  [ \
+#    { key: TAB, popup: { macro: ":wq\n", display: "Write And Exit" } }, \
+#    { key: CTRL, popup: { macro: ":w\n", display: "Write" } }, \
+#    ALT, \
+#    { key: LEFT, popup: { macro: "CTRL LEFT", display: "Left" } }, \
+#    { key: DOWN, popup: { macro: "CTRL DOWN", display: "Bottom" } }, \
+#    { key: RIGHT, popup: { macro: "CTRL RIGHT", display: "Right" } }, \
+#    { key: "#", popup: "$" }, \
+#    { key: ")", popup: "}" } \
+#  ] \
+#]
+
+###############
+# Colors/themes
+###############
+
+### Force black colors for drawer and dialogs
+use-black-ui = true
+
+###############
+# HW keyboard shortcuts
+###############
+
+### Disable hardware keyboard shortcuts.
+# disable-hardware-keyboard-shortcuts = true
+
+### Open a new terminal with ctrl + t (volume down + t)
+# shortcut.create-session = ctrl + t
+
+### Go one session down with (for example) ctrl + 2
+# shortcut.next-session = ctrl + 2
+
+### Go one session up with (for example) ctrl + 1
+# shortcut.previous-session = ctrl + 1
+
+### Rename a session with (for example) ctrl + n
+# shortcut.rename-session = ctrl + n
+
+###############
+# Bell key
+###############
+
+### Vibrate device (default).
+# bell-character = vibrate
+
+### Beep with a sound.
+# bell-character = beep
+
+### Ignore bell character.
+# bell-character = ignore
+
+###############
+# Back key
+###############
+
+### Send the Escape key.
+# back-key=escape
+
+### Hide keyboard or leave app (default).
+# back-key=back
+
+###############
+# Keyboard issue workarounds
+###############
+
+### Letters might not appear until enter is pressed on Samsung devices
+# enforce-char-based-input = true
+
+### ctrl+space (for marking text in emacs) does not work on some devices
+# ctrl-space-workaround = true
+
+###############
+# Terminal Margin adjustments
+###############
+
+### Horizontal (left/right) Margin
+# terminal-margin-horizontal=3
+
+### Vertical (top/bottom) Margin
+# terminal-margin-vertical=0
